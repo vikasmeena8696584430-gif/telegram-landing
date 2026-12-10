@@ -30,6 +30,40 @@ h1{font-size:27px;line-height:1.15;margin:8px 0 6px;color:#102b50}
 .notice{font-size:10px;line-height:1.55;color:#a9bed8;margin:18px 4px 12px}
 .credit{font-size:10px;color:#7898bb;margin-top:15px}
 @media(prefers-reduced-motion:reduce){.join{animation:none}}
+
+/* Running glowing border animation */
+.join {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.join::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  padding: 3px;
+  border-radius: inherit;
+  background: conic-gradient(
+    transparent 0deg,
+    transparent 250deg,
+    #00e5ff 290deg,
+    #ffffff 310deg,
+    #00e5ff 330deg,
+    transparent 360deg
+  );
+  animation: joinBorder 2s linear infinite;
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+@keyframes joinBorder {
+  to {
+    transform: rotate(360deg);}}
 </style>
 </head>
 <body>
